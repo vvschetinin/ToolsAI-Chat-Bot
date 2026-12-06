@@ -25,8 +25,9 @@ uv run pytest -v
 uv run python main.py
 ```
 
-## Итоговая структура проекта
+## Стартовая структура проекта
 
+```text
 chatbot-vschetinin/
 ├── .gitignore
 ├── .python-version
@@ -38,3 +39,25 @@ chatbot-vschetinin/
 ├── data.txt # появляется при первом запуске
 └── tests/
 └── test_main.py
+```
+
+## Структура проекта Этап 4
+
+```text
+chatbot-vschetinin/
+├── .env                      # Секреты (YANDEX_API_KEY, FOLDER_ID)
+├── .gitignore
+├── .python-version
+├── config.py                 # Загрузка переменных окружения
+├── embedding_client.py       # Векторизация текста через YandexGPT
+├── llm_client.py             # Тестовый клиент YandexGPT
+├── main.py                   # Точка входа приложения
+├── pyproject.toml            # Конфигурация проекта
+├── README.md
+├── setup_knowledge_base.py   # Наполнение базы знаний
+├── site_content.txt          # Исходные тексты с сайта
+├── uv.lock
+├── lancedb_data/             # Локальная векторная БД (не в Git)
+└── tests/
+    └── test_main.py          # Автоматические тесты (pytest)
+```
