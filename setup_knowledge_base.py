@@ -24,12 +24,12 @@ def setup_db() -> None:
     # 3. Формируем данные для записи
     data = []
     for i, chunk in enumerate(chunks):
-        print(f"Обрабатываем фрагмент {i+1}/{len(chunks)}... (запрос к API)")
+        print(f"Обрабатываем фрагмент {i + 1}/{len(chunks)}... (запрос к API)")
         try:
             vector = get_embedding(chunk)
             data.append({"id": i, "text": chunk, "vector": vector})
         except Exception as e:
-            print(f"⚠️ Ошибка при обработке фрагмента {i+1}: {e}")
+            print(f"⚠️ Ошибка при обработке фрагмента {i + 1}: {e}")
 
     # 4. Защита от пустого списка при массовом сбое API
     if not data:
