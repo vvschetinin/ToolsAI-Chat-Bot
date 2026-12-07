@@ -1,10 +1,10 @@
 """Движок RAG: поиск по базе знаний и генерация ответа через YandexGPT."""
 
 import httpx
-import lancedb
 
 from config import settings
 from embedding_client import get_query_embedding
+from knowledge_base import search
 
 
 def search_context(query: str, top_k: int = 2) -> str:
@@ -12,17 +12,13 @@ def search_context(query: str, top_k: int = 2) -> str:
     # 1. Превращаем вопрос пользователя в вектор
     query_vector = get_query_embedding(query)
 
-    # 2. Подключаемся к локальной базе LanceDB
-    db = lancedb.connect("./lancedb_data")
-    table = db.open_table("site_knowledge")
+    # 2. Выполняем поиск по JSON-базе
+    results = search(query_vector, top_k)
 
-    # 3. Выполняем векторный поиск: находим top_k самых близких фрагментов
-    results = table.search(query_vector).limit(top_k).to_list()
-
-    # 4. Собираем найденные тексты в один блок для передачи в LLM
+    # 3. Собираем найденные тексты в один блок для передачи в LLM
     context_parts = []
-    for i, row in enumerate(results, 1):
-        context_parts.append(f"[Источник {i}]: {row['text']}")
+    for i, item in enumerate(results, 1):
+        context_parts.append(f"[Источник {i}]: {item['text']}")
 
     return "\n\n".join(context_parts) if context_parts else "Информация не найдена."
 
@@ -53,11 +49,9 @@ def generate_answer(query: str, context: str) -> str:
     )
 
     payload = {
-        # Для генерации текста используется модель gpt://, а не emb://
         "modelUri": f"gpt://{settings.folder_id.strip()}/yandexgpt/latest",
         "completionOptions": {
             "stream": False,
-            # Низкая температура = максимальная фактологичность, минимум «творчества»
             "temperature": 0.2,
             "maxTokens": "500",
         },

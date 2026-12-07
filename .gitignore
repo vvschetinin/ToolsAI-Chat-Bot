@@ -37,3 +37,5 @@ lancedb_data/
 
 # Temporary diagnostic files
 test_api.py
+
+knowledge_base.json
