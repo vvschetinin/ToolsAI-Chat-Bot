@@ -1,6 +1,7 @@
 """Модуль для получения векторных представлений текста через YandexGPT."""
 
 import httpx
+
 from config import settings
 
 

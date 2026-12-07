@@ -33,3 +33,7 @@ Thumbs.db
 # Project specific
 data.txt
 .env
+lancedb_data/
+
+# Temporary diagnostic files
+test_api.py

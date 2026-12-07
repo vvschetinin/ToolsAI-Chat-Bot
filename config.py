@@ -7,7 +7,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """Конфигурация приложения."""
 
-    # Field(...) говорит Pylance: "Значение будет предоставлено позже (из .env), не ругайся"
+    # Field(...) говорит Pylance: "Значение будет взято из .env,
+    # поэтому не ругайся на отсутствие аргументов"
     yandex_api_key: str = Field(..., description="Статический API-ключ YandexGPT")
     folder_id: str = Field(..., description="Идентификатор каталога Yandex Cloud")
 
@@ -16,4 +17,4 @@ class Settings(BaseSettings):
 
 
 # Создаём единственный экземпляр настроек для всего проекта
-settings = Settings()
+settings = Settings()  # type: ignore[call-arg]

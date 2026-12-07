@@ -3,6 +3,7 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+
 from rag_engine import ask_bot
 
 app = FastAPI(
@@ -45,7 +46,7 @@ async def chat_endpoint(request: ChatRequest):
         raise HTTPException(
             status_code=500,
             detail="Произошла внутренняя ошибка сервера. Пожалуйста, попробуйте позже.",
-        )
+        ) from None
 
 
 @app.get("/health")

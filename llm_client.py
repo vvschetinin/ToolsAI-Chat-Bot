@@ -1,6 +1,7 @@
 """Модуль для взаимодействия с API YandexGPT."""
 
 import httpx
+
 from config import settings
 
 

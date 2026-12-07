@@ -1,6 +1,7 @@
 """Интеграционные тесты для RAG-движка чат-бота."""
 
 import pytest
+
 from rag_engine import ask_bot
 
 
